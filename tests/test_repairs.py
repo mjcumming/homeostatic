@@ -1,5 +1,6 @@
 """Home Assistant Repairs become ordinary issues with one reporting choice."""
 
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -149,6 +150,34 @@ async def test_unknown_repair_uses_integration_name_and_repairs_page(
     )
     assert node_id(DOMAIN, "own_issue") not in runtime.sources
     assert await hass.config_entries.async_unload(config_entry.entry_id)
+
+
+async def test_persistent_repair_severity_is_text(
+    hass: HomeAssistant, config_entry: MockConfigEntry
+) -> None:
+    """A persistent Repair reloaded from storage has a string severity."""
+    runtime = await start_monitor(hass, config_entry)
+    issue_id = "persistent"
+    ir.async_create_issue(
+        hass,
+        "zha",
+        issue_id,
+        is_fixable=False,
+        is_persistent=True,
+        severity=ir.IssueSeverity.ERROR,
+        translation_key="persistent",
+    )
+    registry = ir.async_get(hass)
+    key = ("zha", issue_id)
+    registry.issues[key] = replace(registry.issues[key], severity="error")
+    await hass.async_block_till_done()
+    node = node_id("zha", issue_id)
+    assert runtime.snapshot()["repairs"][node]["severity"] == "error"
+    [episode] = open_for(runtime, node)
+    assert episode["reasons"][0]["message"] == (
+        "Zigbee Home Automation reported this in Home Assistant Repairs (error)."
+    )
+    await hass.config_entries.async_unload(config_entry.entry_id)
 
 
 async def test_repair_issue_survives_a_reload(

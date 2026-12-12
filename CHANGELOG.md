@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.14.2] - 2026-12-12
+
+### Fixed
+
+- Read a Repair's severity when Home Assistant has stored it as text, so an open Repair no longer interrupts monitoring.
+
 ## [1.14.1] - 2026-11-05
 
 ### Fixed

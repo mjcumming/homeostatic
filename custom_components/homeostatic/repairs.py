@@ -108,7 +108,12 @@ class Repairs:
                 )[:300]
                 or f"{integration} repair",
                 "integration": integration,
-                "severity": issue.severity.value if issue.severity else "warning",
+                # Storage reloads a persistent Repair's severity as text.
+                "severity": (
+                    issue.severity.value
+                    if isinstance(issue.severity, ir.IssueSeverity)
+                    else issue.severity or "warning"
+                ),
                 "url": edit if edit.startswith("/config/") else "/config/repairs",
                 "state": "ignored" if ignored else "active",
             }
