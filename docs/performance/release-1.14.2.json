@@ -1,0 +1,39 @@
+{
+  "recorded_at_utc": "2026-12-12T15:53:24Z",
+  "version": "1.14.2",
+  "commit": "bbbefe142d5305b8c5511e8f3cd2cd961274c21c",
+  "release": "https://github.com/mjcumming/homeostatic/releases/tag/v1.14.2",
+  "published_at": "2026-12-12T15:53:17Z",
+  "change": "Read a Home Assistant Repair's severity when it is stored as text, so an open Repair no longer interrupts monitoring.",
+  "candidate": {
+    "branch": "main",
+    "dirty": false,
+    "requirements": ["health-tree==0.11.0"],
+    "archive_sha256": "74bb11bfd04c196412e5271ec245e89183311e827d8a32203d218c88fa7386db",
+    "packaged_files_verified": 495,
+    "component_files_verified": 90,
+    "sources_match_commit": true,
+    "published_download_matches_ci": true,
+    "published_sidecar_matches_ci": true,
+    "tag_points_to_candidate": true,
+    "configuration_change": "No stored-data migration. An open Repair's severity is read as stored text."
+  },
+  "ci": {
+    "url": "https://github.com/mjcumming/homeostatic/actions/runs/48993584115",
+    "run_id": 48993584115,
+    "head_sha": "bbbefe142d5305b8c5511e8f3cd2cd961274c21c",
+    "result": "success",
+    "python_tests_passed": 1722,
+    "python_tests_skipped": 15,
+    "frontend_tests_passed": 934,
+    "hacs": "pass",
+    "hassfest": "pass",
+    "archive_verification": "pass",
+    "clean_package_install_and_upgrade": "pass"
+  },
+  "validation": {
+    "local_acceptance": "Focused repair tests passed before the candidate was pushed. CI then passed the full suite and coverage floor.",
+    "limitations": "The release archive was not installed on the household Home Assistant."
+  },
+  "installation": "The released archive was not installed on the household Home Assistant."
+}
